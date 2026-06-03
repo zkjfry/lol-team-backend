@@ -1,5 +1,7 @@
 package com.example.lolteambackend.dto;
 
+import java.util.List;
+
 public class AssignedPlayerDto {
 
     private String playerName;
@@ -9,6 +11,10 @@ public class AssignedPlayerDto {
     private Long championId;
     private String championName;
     private String damageType;
+
+    private List<ChampionOptionDto> championOptions;
+
+    private Boolean fixedLane;
 
     public String getPlayerName() {
         return playerName;
@@ -56,5 +62,21 @@ public class AssignedPlayerDto {
 
     public void setDamageType(String damageType) {
         this.damageType = damageType;
+    }
+
+    public List<ChampionOptionDto> getChampionOptions() {
+        return championOptions;
+    }
+
+    public void setChampionOptions(List<ChampionOptionDto> championOptions) {
+        this.championOptions = championOptions;
+    }
+
+    public Boolean getFixedLane() {
+        return fixedLane;
+    }
+
+    public void setFixedLane(Boolean fixedLane) {
+        this.fixedLane = fixedLane;
     }
 }

@@ -103,4 +103,9 @@
         WHERE assignment_group_id = #{assignmentGroupId}
     </delete>
 
+    <delete id="deleteExpiredWeights">
+        DELETE FROM player_lane_weight
+        WHERE updated_at &lt; CURRENT_TIMESTAMP - INTERVAL '1 day'
+    </delete>
+
 </mapper>

@@ -33,12 +33,12 @@
         created_at
         )
         VALUES
-        <foreach collection="players" item="p" separator=",">
+        <foreach collection="champions" item="c" separator=",">
             (
             #{assignmentGroupId},
             #{gameNo},
-            #{p.championId},
-            #{p.championName},
+            #{c.championId},
+            #{c.championName},
             CURRENT_TIMESTAMP
             )
         </foreach>
@@ -62,6 +62,11 @@
         LIMIT #{keepGameCount}
         ) recent_games
         )
+    </delete>
+
+    <delete id="deleteExpiredHistory">
+        DELETE FROM assignment_champion_history
+        WHERE created_at &lt; CURRENT_TIMESTAMP - INTERVAL '1 day'
     </delete>
 
 </mapper>
