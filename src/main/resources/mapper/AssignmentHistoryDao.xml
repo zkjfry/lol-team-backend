@@ -44,11 +44,6 @@
         </foreach>
     </insert>
 
-    <delete id="deleteByAssignmentGroupId">
-        DELETE FROM assignment_champion_history
-        WHERE assignment_group_id = #{assignmentGroupId}
-    </delete>
-
     <delete id="deleteOldHistory">
         DELETE FROM assignment_champion_history
         WHERE assignment_group_id = #{assignmentGroupId}

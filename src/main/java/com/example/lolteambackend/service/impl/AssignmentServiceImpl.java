@@ -584,33 +584,6 @@ public class AssignmentServiceImpl implements AssignmentService {
         return new ArrayList<>(selected);
     }
 
-    private ChampionPoolDto pickChampionForLane(
-            String lane,
-            List<ChampionPoolDto> championPool,
-            Set<Long> usedChampionIds
-    ) {
-        List<ChampionPoolDto> candidates = championPool.stream()
-                .filter(x -> !usedChampionIds.contains(x.getChampionId()))
-                .filter(x -> lane.equals(x.getPrimaryLane()) || lane.equals(x.getSecondaryLane()))
-                .filter(x -> x.getDamageType() != null)
-                .filter(x -> !"UNKNOWN".equalsIgnoreCase(x.getDamageType()))
-                .collect(Collectors.toCollection(ArrayList::new));
-
-        // 你现在 damage_type 还没全部填完，所以先 fallback 允许 UNKNOWN
-        if (candidates.isEmpty()) {
-            candidates = championPool.stream()
-                    .filter(x -> !usedChampionIds.contains(x.getChampionId()))
-                    .filter(x -> lane.equals(x.getPrimaryLane()) || lane.equals(x.getSecondaryLane()))
-                    .collect(Collectors.toCollection(ArrayList::new));
-        }
-
-        if (candidates.isEmpty()) {
-            throw new IllegalArgumentException("没有可用于分路 " + lane + " 的英雄");
-        }
-
-        return candidates.get(random.nextInt(candidates.size()));
-    }
-
     private int safeWeight(Integer value) {
         return value == null ? 20 : Math.max(value, 0);
     }

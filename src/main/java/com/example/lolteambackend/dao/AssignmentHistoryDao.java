@@ -27,6 +27,4 @@ public interface AssignmentHistoryDao {
     );
 
     void deleteExpiredHistory();
-
-    void deleteByAssignmentGroupId(@Param("assignmentGroupId") String assignmentGroupId);
 }

@@ -37,24 +37,6 @@
         AND player_name = #{playerName}
     </select>
 
-    <select id="selectByAssignmentGroupId" resultMap="PlayerLaneWeightResultMap">
-        SELECT
-        id,
-        assignment_group_id,
-        player_name,
-        top_weight,
-        jungle_weight,
-        mid_weight,
-        adc_weight,
-        support_weight,
-        last_lane_1,
-        last_lane_2,
-        last_lane_3
-        FROM player_lane_weight
-        WHERE assignment_group_id = #{assignmentGroupId}
-        ORDER BY player_name
-    </select>
-
     <insert id="insertDefaultIfAbsent">
         INSERT INTO player_lane_weight (
         assignment_group_id,
@@ -97,11 +79,6 @@
         WHERE assignment_group_id = #{assignmentGroupId}
         AND player_name = #{playerName}
     </update>
-
-    <delete id="resetByAssignmentGroupId">
-        DELETE FROM player_lane_weight
-        WHERE assignment_group_id = #{assignmentGroupId}
-    </delete>
 
     <delete id="deleteExpiredWeights">
         DELETE FROM player_lane_weight

@@ -30,11 +30,5 @@ public interface PlayerLaneWeightDao {
             @Param("lastLane3") String lastLane3
     );
 
-    void resetByAssignmentGroupId(@Param("assignmentGroupId") String assignmentGroupId);
-
-    List<PlayerLaneWeightEntity> selectByAssignmentGroupId(
-            @Param("assignmentGroupId") String assignmentGroupId
-    );
-
     void deleteExpiredWeights();
 }
